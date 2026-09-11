@@ -95,25 +95,34 @@ To demonstrate the exact end-to-end flow during academic viva:
 
 ### Quick Start
 
-1. **Install Backend Dependencies**:
+1. **Configure Environment Variables**:
+   ```bash
+   # Create backend environment file (Required)
+   cp backend/.env.example backend/.env
+
+   # Create frontend environment file (Optional: defaults to http://localhost:5001)
+   cp frontend/.env.example frontend/.env.local
+   ```
+
+2. **Install Backend Dependencies**:
    ```bash
    cd backend
    npm install
    ```
 
-2. **Setup Database & Seed Demo Accounts**:
+3. **Setup Database & Seed Demo Accounts**:
    ```bash
    # In backend/
    npm run seed
    ```
 
-3. **Install Frontend Dependencies**:
+4. **Install Frontend Dependencies**:
    ```bash
    cd ../frontend
    npm install
    ```
 
-4. **Run Development Servers**:
+5. **Run Development Servers**:
    - Start Backend (Port 5001):
      ```bash
      cd backend && npm run dev
@@ -182,10 +191,15 @@ cd SkillHop
 ```
 
 ### 2. Environment Configuration
-Copy the environment template and configure local variables:
+Create the local environment files from the provided templates:
 ```bash
-cp .env.example backend/.env
+# Backend environment (required)
+cp backend/.env.example backend/.env
+
+# Frontend environment (optional: defaults to http://localhost:5001)
+cp frontend/.env.example frontend/.env.local
 ```
+*(If working directly inside `backend/`, you can also run `cp .env.example .env`).*
 
 ### 3. Install Dependencies
 ```bash
