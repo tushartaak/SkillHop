@@ -1,0 +1,265 @@
+{
+  "info": {
+    "name": "SkillHop API Collection",
+    "description": "Comprehensive REST API collection for SkillHop: A Peer-to-Peer Time-Banked Skill Exchange Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5001/api" },
+    { "key": "authToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User (5 Starter Credits)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@skillhop.local\",\n  \"password\": \"password123\",\n  \"fullName\": \"Viva Test Candidate\",\n  \"bio\": \"Interested in learning React and teaching Python.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav@skillhop.local\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User Profile (/me)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }]
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skills & Categories",
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/skills/categories"
+          }
+        },
+        {
+          "name": "Get Skills (Search / Filter)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/skills?search=React"
+          }
+        },
+        {
+          "name": "Add Skill to User Profile",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/skills/user-skills",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skillName\": \"Next.js Fullstack\",\n  \"categoryId\": \"[CATEGORY_UUID]\",\n  \"type\": \"TEACH\",\n  \"experienceLevel\": \"ADVANCED\",\n  \"yearsOfExperience\": 2.5,\n  \"notes\": \"Can guide on server actions and routing\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discovery",
+      "item": [
+        {
+          "name": "Discover Mentors",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/discover?q=React&level=EXPERT&minRating=4.5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Availability & Booking",
+      "item": [
+        {
+          "name": "Get Mentor Availability Slots for Date",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/availability/users/[MENTOR_UUID]/availability/slots?date=2026-09-12"
+          }
+        },
+        {
+          "name": "Create Booking (Atomically Escrows Credits)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teacherId\": \"[MENTOR_UUID]\",\n  \"skillId\": \"[SKILL_UUID]\",\n  \"scheduledStartTime\": \"2026-09-12T10:00:00.000Z\",\n  \"durationMinutes\": 30,\n  \"notes\": \"Reviewing component state and custom hooks\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get User Bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings?filter=upcoming",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }]
+          }
+        },
+        {
+          "name": "Cancel Booking (Refunds Escrow)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings/[BOOKING_UUID]/cancel",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Rescheduling conflict\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sessions & Settlement",
+      "item": [
+        {
+          "name": "Start Session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/[SESSION_UUID]/start",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }]
+          }
+        },
+        {
+          "name": "End Session & Settle Credits (Idempotent)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/[SESSION_UUID]/end",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"forcedDurationMinutes\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Session Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions/[SESSION_UUID]",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Credit Wallet & Ledger",
+      "item": [
+        {
+          "name": "Get Wallet Balances",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/wallet",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }]
+          }
+        },
+        {
+          "name": "Get Immutable Ledger Transactions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/wallet/ledger?page=1&limit=20",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews & Ratings",
+      "item": [
+        {
+          "name": "Submit Post-Session Review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/reviews",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"[SESSION_UUID]\",\n  \"rating\": 5,\n  \"comment\": \"Exceptional explanation of React optimization!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get User Reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reviews/users/[USER_UUID]/reviews"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Console",
+      "item": [
+        {
+          "name": "Get Platform Metrics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/metrics",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }]
+          }
+        },
+        {
+          "name": "Admin Manual Balance Adjustment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/admin/adjust-balance",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"[USER_UUID]\",\n  \"amount\": 5,\n  \"description\": \"Platform migration loyalty reward\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

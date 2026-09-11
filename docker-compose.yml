@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: skillhop-mongodb
+    restart: always
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - skillhop_mongodata:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: skillhop-backend
+    restart: always
+    environment:
+      PORT: 5001
+      CLIENT_URL: http://localhost:3000
+      MONGODB_URI: mongodb://mongodb:27017/skillhop?replicaSet=rs0
+      JWT_SECRET: skillhop_super_secret_jwt_key_academic_2026
+      JWT_REFRESH_SECRET: skillhop_super_secret_refresh_jwt_key_2026
+      NODE_ENV: production
+      STUN_SERVER: stun:stun.l.google.com:19302
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: skillhop-frontend
+    restart: always
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5001/api
+      NEXT_PUBLIC_SOCKET_URL: http://localhost:5001
+      NEXT_PUBLIC_STUN_SERVER: stun:stun.l.google.com:19302
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  skillhop_mongodata:

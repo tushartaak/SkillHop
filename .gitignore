@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js build & cache
+frontend/.next/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# Environment & Secret files
+.env
+.env*.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+backend/.env
+frontend/.env
+*.pem
+*.key
+*.cert
+
+# Database storage & runtime artifacts
+data/
+backend/data/
+*.sqlite
+*.sqlite3
+*.db
+WiredTiger*
+diagnostic.data/
+
+# Logs
+logs/
+*.log
+
+# Operating System & IDE artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
