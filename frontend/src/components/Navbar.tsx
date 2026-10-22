@@ -53,8 +53,16 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
           <div className="flex items-center gap-8">
-            <Link href={user ? '/dashboard' : '/'} className="flex items-center hover:opacity-95 transition-opacity shrink-0">
-              <SkillHopLogo className="h-9 sm:h-10 w-auto" priority />
+            <Link
+              href={user ? '/dashboard' : '/'}
+              className="flex items-center justify-center overflow-hidden hover:opacity-95 transition-opacity shrink-0 h-10 w-[56px] sm:h-12 sm:w-[70px] md:h-14 md:w-[84px]"
+            >
+              <SkillHopLogo
+                className="w-full h-full object-contain scale-[1.42] shrink-0"
+                width={84}
+                height={56}
+                priority
+              />
             </Link>
 
             {/* Desktop Navigation Links */}
