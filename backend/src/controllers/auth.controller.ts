@@ -5,12 +5,13 @@ export class AuthController {
   public static async register(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await AuthService.register(req.body);
+      const isProduction = process.env.NODE_ENV === 'production';
       
-      // Set secure HTTP-only cookie
+      // Set secure HTTP-only cookie (sameSite: 'none' in production for cross-site Vercel <-> Render)
       res.cookie('skillhop_token', result.token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
         maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       });
 
@@ -26,11 +27,12 @@ export class AuthController {
   public static async login(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await AuthService.login(req.body);
+      const isProduction = process.env.NODE_ENV === 'production';
 
       res.cookie('skillhop_token', result.token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
         maxAge: 7 * 24 * 60 * 60 * 1000,
       });
 
@@ -45,7 +47,12 @@ export class AuthController {
 
   public static async logout(req: Request, res: Response, next: NextFunction) {
     try {
-      res.clearCookie('skillhop_token');
+      const isProduction = process.env.NODE_ENV === 'production';
+      res.clearCookie('skillhop_token', {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
+      });
       res.json({
         success: true,
         data: { message: 'Logged out successfully.' },

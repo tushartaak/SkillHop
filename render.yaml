@@ -1,0 +1,25 @@
+services:
+  # SkillHop Backend (Persistent Node.js server for Express + Socket.IO WebRTC signaling)
+  - type: web
+    name: skillhop-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5001
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: STUN_SERVER
+        value: stun:stun.l.google.com:19302

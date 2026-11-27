@@ -34,7 +34,7 @@ export async function connectDatabase(): Promise<typeof mongoose> {
     try {
       const conn = await mongoose.connect(ENV.MONGODB_URI, {
         autoIndex: true,
-        serverSelectionTimeoutMS: 3000,
+        serverSelectionTimeoutMS: 10000,
       });
 
       logger.info(`✅ MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
