@@ -74,6 +74,7 @@ export default function SessionDetailPage() {
   const isLearner = user?.id === booking.learnerId;
   const otherUser = isLearner ? booking.teacher : booking.learner;
   const session = booking.session;
+  const sessionId = booking.sessionId || session?.id;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -102,12 +103,14 @@ export default function SessionDetailPage() {
             >
               Cancel Booking
             </Button>
-            <Link href={`/session/${session?.id}`}>
-              <Button size="sm">
-                <Video className="w-4 h-4 mr-1.5" />
-                Join WebRTC Call
-              </Button>
-            </Link>
+            {sessionId && (
+              <Link href={`/session/${sessionId}`}>
+                <Button size="sm">
+                  <Video className="w-4 h-4 mr-1.5" />
+                  Join WebRTC Call
+                </Button>
+              </Link>
+            )}
           </div>
         )}
       </div>

@@ -274,6 +274,7 @@ export class BookingService {
 
     const json: any = booking.toJSON();
     json.sessionId = sessionDoc ? sessionDoc.id : null;
+    json.session = sessionDoc ? sessionDoc.toJSON() : null;
     json.skillName = (booking.skill as any)?.name;
     return json;
   }
